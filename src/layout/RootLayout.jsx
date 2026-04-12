@@ -1,18 +1,28 @@
-import React from 'react'
+import React from 'react';
+import { Outlet, useNavigation } from "react-router-dom";
+import Navber from '../Components/Navber';
+import Footer from '../Components/Footer';
 
-import { Outlet } from 'react-router'
-import Navber from '../Components/Navber'
-import Footer from '../Components/Footer'
 const RootLayout = () => {
+  const navigation = useNavigation(); // ✅ add this
+
   return (
     <div>
-      <Navber/>
+      <Navber />
 
-<Outlet />
-{/* dynamic */}
-<Footer />    
-</div>
-  )
-}
+      {
+        navigation.state === "loading" ? (
+          <div className="flex justify-center items-center h-screen">
+            <span className="loading loading-spinner loading-lg text-purple-600"></span>
+          </div>
+        ) : (
+          <Outlet />
+        )
+      }
 
-export default RootLayout
+      <Footer />
+    </div>
+  );
+};
+
+export default RootLayout;

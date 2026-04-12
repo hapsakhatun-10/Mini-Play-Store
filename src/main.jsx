@@ -3,11 +3,10 @@ import "./index.css";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import RootLayout from "./layout/RootLayout";
-import Apps from "./apps/Apps";
 import InstallApps from "./installApps/InstallApps";
 import NotFoundPage from "./Pages/NotFoundPage";
 import Homepage from "./Pages/Homepage";
-
+import Apps from "./UI/Apps";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -22,10 +21,14 @@ const router = createBrowserRouter([
           return res.json();
         },
       },
-      {
-        path: "apps",
-        element: <Apps />,
-      },
+     {
+  path: "apps",
+  element: <Apps />,
+  loader: async () => {
+    const res = await fetch("/data.json");
+    return res.json();
+  },
+},
       {
         path: "installApps",
         element: <InstallApps />,

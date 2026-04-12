@@ -1,12 +1,13 @@
 
 import React from 'react';
-import { use } from 'react';
+import { useLoaderData, Link } from "react-router-dom";
 import AppCard from '../UI/AppCard';
 
-const appsPromise = fetch("/data.json").then((res) => res.json());
+
+
 
 const TrendingApps = () => {
-  const apps = use(appsPromise);
+  const apps = useLoaderData();
 
   return (
     <>
@@ -24,12 +25,20 @@ const TrendingApps = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
 
           {
-            apps.map((app) => (
-            <AppCard app={app}/>
+            apps.slice(0, 9).map((app) => (
+              <AppCard key={app.id} app={app} />
             ))
           }
 
         </div>
+      </div>
+
+      <div className="text-center mt-4">
+        <Link to="/apps">
+          <button className="btn bg-blue-800 text-white">
+            View All
+          </button>
+        </Link>
       </div>
     </>
   );
