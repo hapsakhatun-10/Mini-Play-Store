@@ -2,15 +2,35 @@ import React, { StrictMode } from "react";
 import "./index.css";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import RootLayout from "./layout/RootLayout";
+import Apps from "./apps/Apps";
+import InstallApps from "./installApps/InstallApps";
+import NotFoundPage from "./Pages/NotFoundPage";
+import Homepage from "./Pages/Homepage";
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <h2>Homepage</h2>,
-  },
-  {
-    path: "/apps",
-    element: <h2>Apps</h2>,
+    element: <RootLayout />,
+    errorElement: <NotFoundPage />,
+    children: [
+      {
+        index: true,
+        element: <Homepage />,
+        loader: async () => {
+          const res = await fetch("/data.json");
+          return res.json();
+        },
+      },
+      {
+        path: "apps",
+        element: <Apps />,
+      },
+      {
+        path: "installApps",
+        element: <InstallApps />,
+      },
+    ],
   },
 ]);
 
